@@ -1,0 +1,13 @@
+---
+import DashboardPage from "@/components/pages/DashboardPage.astro";
+import { getLangFromUrl } from "@/i18n/utils";
+const user = Astro.locals.user;
+const session = Astro.locals.session;
+
+const lang = getLangFromUrl(Astro.url);
+if (!user || !session) {
+  return Astro.redirect(`/${lang}/login`);
+}
+---
+
+<DashboardPage />

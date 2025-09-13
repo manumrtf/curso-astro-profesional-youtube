@@ -1,0 +1,14 @@
+---
+import AdminPage from "@/components/pages/AdminPage.astro";
+import { getLangFromUrl } from "@/i18n/utils";
+import { Role } from "@prisma/client";
+const user = Astro.locals.user;
+const session = Astro.locals.session;
+
+const lang = getLangFromUrl(Astro.url);
+if (!user || !session || user.role !== Role.ADMIN) {
+  return Astro.redirect(`/${lang}/login`);
+}
+---
+
+<AdminPage />

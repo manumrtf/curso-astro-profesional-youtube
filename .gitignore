@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+/generated/prisma
+
+/generated/prisma
+
+/generated/prisma
